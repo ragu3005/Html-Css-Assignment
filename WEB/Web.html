@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Detailed College Registration Form</title>
+  <link rel="stylesheet" href="styles2.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>College Registration Form</h2>
+    <form id="registrationForm">
+      <label for="fullname">Full Name:</label>
+      <input type="text" id="fullname" name="fullname" placeholder="First Middle Last" required />
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" name="dob" required />
+      <label>Gender:</label>
+      <select id="gender" name="gender" required>
+        <option value="">--Select--</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+        <option value="other">Other</option>
+      </select>
+      <label for="email">Email Address:</label>
+      <input type="email" id="email" name="email" required />
+      <label for="phone">Phone Number:</label>
+      <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="10-digit number" required />
+      <label for="address">Address:</label>
+      <textarea id="address" name="address" rows="3" required></textarea>
+      <label for="nationality">Nationality:</label>
+      <input type="text" id="nationality" name="nationality" required />
+      <label for="category">Category:</label>
+      <select id="category" name="category" required>
+        <option value="">--Select--</option>
+        <option value="general">General</option>
+        <option value="obc">OBC</option>
+        <option value="sc_st">SC/ST</option>
+        <option value="other">Other</option>
+      </select>
+      <label for="parentname">Parent/Guardian Name:</label>
+      <input type="text" id="parentname" name="parentname" required />
+      <label for="parentphone">Parent/Guardian Phone Number:</label>
+      <input type="tel" id="parentphone" name="parentphone" pattern="[0-9]{10}" placeholder="10-digit number" required />
+      <label for="education">Educational Qualification:</label>
+      <textarea id="education" name="education" rows="3" placeholder="High School, Previous College etc." required></textarea>
+      <label for="course">Course Applying For:</label>
+      <select id="course" name="course" required>
+        <option value="">--Select--</option>
+        <option value="BSc">BSc</option>
+        <option value="BA">BA</option>
+        <option value="BCom">BCom</option>
+        <option value="BTech">BTech</option>
+        <option value="MBA">MBA</option>
+      </select>
+      <label for="year">Year/Semester Applying For:</label>
+      <input type="text" id="year" name="year" placeholder="e.g. 1st Year" required />
+      <label for="mode">Mode of Study:</label>
+      <select id="mode" name="mode" required>
+        <option value="">--Select--</option>
+        <option value="full-time">Full-time</option>
+        <option value="part-time">Part-time</option>
+      </select>
+      <label for="idproof">Identification Proof Number:</label>
+      <input type="text" id="idproof" name="idproof" placeholder="Aadhar, Passport, Voter ID etc." required />
+      <label for="emergencycontact">Emergency Contact Number:</label>
+      <input type="tel" id="emergencycontact" name="emergencycontact" pattern="[0-9]{10}" placeholder="10-digit number" required />
+      <label for="medical">Medical History (if any):</label>
+      <textarea id="medical" name="medical" rows="3" placeholder="Optional"></textarea>
+      <label>
+        <input type="checkbox" id="declaration" name="declaration" required />
+        I declare that the information provided is true and correct.
+      </label>
+      <button type="submit">Register</button>
+    </form>
+    <div id="message"></div>
+  </div>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("registrationForm");
+  const message = document.getElementById("message");
+
+  function showError(input, msg) {
+    let errorSpan = input.nextElementSibling;
+    if (!errorSpan || !errorSpan.classList.contains("error")) {
+      errorSpan = document.createElement("span");
+      errorSpan.className = "error";
+      input.parentNode.insertBefore(errorSpan, input.nextSibling);
+    }
+    errorSpan.textContent = msg;
+    input.style.border = "2px solid red";
+  }
+
+  
+  function clearError(input) {
+    let errorSpan = input.nextElementSibling;
+    if (errorSpan && errorSpan.classList.contains("error")) {
+      errorSpan.textContent = "";
+    }
+    input.style.border = "2px solid green";
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    let valid = true;
+
+    const fullname = document.getElementById("fullname");
+    if (!/^[a-zA-Z\s]{3,}$/.test(fullname.value.trim())) {
+      showError(fullname, "Enter a valid full name (min 3 letters).");
+      valid = false;
+    } else {
+      clearError(fullname);
+    }
+
+    const dob = document.getElementById("dob");
+    const today = new Date();
+    const birthDate = new Date(dob.value);
+    if (!dob.value || birthDate > today) {
+      showError(dob, "Enter a valid date of birth.");
+      valid = false;
+    } else {
+      clearError(dob);
+    }
+
+    const gender = document.getElementById("gender");
+    if (!gender.value) {
+      showError(gender, "Please select gender.");
+      valid = false;
+    } else {
+      clearError(gender);
+    }
+
+    const email = document.getElementById("email");
+    const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!emailPattern.test(email.value.trim())) {
+      showError(email, "Enter a valid email address.");
+      valid = false;
+    } else {
+      clearError(email);
+    }
+
+    const phone = document.getElementById("phone");
+    if (!/^[0-9]{10}$/.test(phone.value.trim())) {
+      showError(phone, "Phone must be 10 digits.");
+      valid = false;
+    } else {
+      clearError(phone);
+    }
+
+    const address = document.getElementById("address");
+    if (address.value.trim().length < 5) {
+      showError(address, "Enter full address.");
+      valid = false;
+    } else {
+      clearError(address);
+    }
+
+    const nationality = document.getElementById("nationality");
+    if (nationality.value.trim().length < 3) {
+      showError(nationality, "Enter a valid nationality.");
+      valid = false;
+    } else {
+      clearError(nationality);
+    }
+
+    const category = document.getElementById("category");
+    if (!category.value) {
+      showError(category, "Select category.");
+      valid = false;
+    } else {
+      clearError(category);
+    }
+
+    const parentname = document.getElementById("parentname");
+    if (parentname.value.trim().length < 3) {
+      showError(parentname, "Enter valid parent/guardian name.");
+      valid = false;
+    } else {
+      clearError(parentname);
+    }
+
+    const parentphone = document.getElementById("parentphone");
+    if (!/^[0-9]{10}$/.test(parentphone.value.trim())) {
+      showError(parentphone, "Parent phone must be 10 digits.");
+      valid = false;
+    } else {
+      clearError(parentphone);
+    }
+
+    const education = document.getElementById("education");
+    if (education.value.trim().length < 5) {
+      showError(education, "Enter educational details.");
+      valid = false;
+    } else {
+      clearError(education);
+    }
+
+    const course = document.getElementById("course");
+    if (!course.value) {
+      showError(course, "Select course.");
+      valid = false;
+    } else {
+      clearError(course);
+    }
+
+    const year = document.getElementById("year");
+    if (year.value.trim().length < 2) {
+      showError(year, "Enter valid year/semester.");
+      valid = false;
+    } else {
+      clearError(year);
+    }
+
+    const mode = document.getElementById("mode");
+    if (!mode.value) {
+      showError(mode, "Select mode of study.");
+      valid = false;
+    } else {
+      clearError(mode);
+    }
+
+    const idproof = document.getElementById("idproof");
+    if (idproof.value.trim().length < 5) {
+      showError(idproof, "Enter valid ID proof number.");
+      valid = false;
+    } else {
+      clearError(idproof);
+    }
+
+    const emergency = document.getElementById("emergencycontact");
+    if (!/^[0-9]{10}$/.test(emergency.value.trim())) {
+      showError(emergency, "Emergency contact must be 10 digits.");
+      valid = false;
+    } else {
+      clearError(emergency);
+    }
+
+    
+    const declaration = document.getElementById("declaration");
+    if (!declaration.checked) {
+      showError(declaration, "You must accept declaration.");
+      valid = false;
+    } else {
+      clearError(declaration);
+    }
+
+    if (valid) {
+      message.style.color = "green";
+      message.textContent = "Registration Successful!";
+      form.reset();
+      form.querySelectorAll("input, textarea, select").forEach(el => {
+        el.style.border = "1px solid #ccc";
+      });
+    } else {
+      message.style.color = "red";
+      message.textContent = "Please fix the highlighted errors.";
+    }
+  });
+});
+
+  </script>
+</body>
+</html>
